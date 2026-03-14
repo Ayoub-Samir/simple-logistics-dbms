@@ -1,0 +1,148 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logistics Operations Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+  <div class="ambient">
+    <span class="orb orb-one"></span>
+    <span class="orb orb-two"></span>
+    <span class="orb orb-three"></span>
+  </div>
+
+  <header class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">DBMS Logistics Project</p>
+      <h1>Logistics Operations Console</h1>
+      <p class="hero-subtitle">
+        Manage customers, vehicles, routes, shipments, and tracking updates in one unified control center.
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#customers">Start Managing Data</a>
+        <a class="btn ghost" href="#reports">View Reports</a>
+      </div>
+    </div>
+    <div class="hero-panel">
+      <div class="hero-card">
+        <h3>Today in Motion</h3>
+        <p>Track deliveries, validate routes, and keep the fleet synchronized.</p>
+        <div class="hero-stats">
+          <div>
+            <span class="stat-label">Focus</span>
+            <span class="stat-value">Accuracy</span>
+          </div>
+          <div>
+            <span class="stat-label">Data</span>
+            <span class="stat-value">Real-time</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-card outline">
+        <h3>Workflow</h3>
+        <p>Customers -> Vehicles -> Routes -> Shipments -> Tracking</p>
+      </div>
+    </div>
+  </header>
+
+  <nav class="section-nav">
+    <div class="nav-inner">
+      <span class="nav-title">Sections</span>
+      <div class="nav-links">
+        {% for key, table in tables.items() %}
+          <a href="#{{ key }}">{{ table.label }}</a>
+        {% endfor %}
+        <a href="#reports">Reports</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main" id="sections"></main>
+
+  <section class="section reports" id="reports">
+    <div class="section-header">
+      <div>
+        <h2>Operational Reports</h2>
+        <p>Snapshot metrics to explain delivery status, route usage, and tracking updates.</p>
+      </div>
+      <div class="hint">Use this section during your demo.</div>
+    </div>
+
+    <div class="report-grid">
+      <div class="report-card" id="report-status">
+        <h3>Shipment Status Summary</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Status</th><th>Total</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="report-card" id="report-vehicles">
+        <h3>Vehicle Workload</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Vehicle_ID</th><th>Plate_Number</th><th>Shipment_Count</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="report-card" id="report-routes">
+        <h3>Route Usage</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Route_ID</th><th>Origin</th><th>Destination</th><th>Shipment_Count</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="report-card" id="report-tracking">
+        <h3>Tracking History</h3>
+        <div class="tracking-controls">
+          <input type="number" id="tracking-shipment" placeholder="Shipment_ID">
+          <button class="btn secondary" id="tracking-load">Load</button>
+          <button class="btn ghost" id="tracking-refresh">Latest</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Shipment_ID</th>
+                <th>Route_ID</th>
+                <th>Timestamp</th>
+                <th>Location</th>
+                <th>Speed</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div>
+      <h3>Ready for the demo?</h3>
+      <p>Use the sections above to create data, then show the reports with live updates.</p>
+    </div>
+    <div class="footer-actions">
+      <a class="btn primary" href="#customers">Back to Top</a>
+    </div>
+  </footer>
+
+  <script>
+    window.TABLES = {{ tables | tojson }};
+  </script>
+  <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>
+

@@ -1,0 +1,22 @@
+﻿__pycache__/
+*.py[cod]
+.venv/
+venv/
+ENV/
+
+# Local database credentials
+/database_config.json
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Submission/package artifacts
+*.zip
+*.7z
+*.mov
+*.mp4
+*.docx
+*.pdf
